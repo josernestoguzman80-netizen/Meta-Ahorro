@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>Meta Noviecita 2026 ♥</title>
+
+  <style>
+    :root{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #0b1220;
+    }
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(99,102,241,.22), transparent 55%),
+        radial-gradient(900px 600px at 90% 20%, rgba(236,72,153,.20), transparent 55%),
+        radial-gradient(900px 600px at 60% 95%, rgba(14,165,233,.18), transparent 55%),
+        linear-gradient(135deg,#0b1220 0%, #0f172a 35%, #111827 100%);
+      overflow-x:hidden;
+    }
+
+    .wrap{max-width:1000px;margin:0 auto;padding:18px;position:relative;z-index:1;}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    h1{
+      margin:0;
+      font-size:38px;
+      font-weight:900;
+      color:#eef2ff;
+      letter-spacing:.2px;
+      text-shadow:0 10px 24px rgba(0,0,0,.30);
+    }
+
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px;}
+    @media(max-width:900px){.grid{grid-template-columns:1fr;}}
+
+    .card{
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(226,232,240,.72);
+      border-radius:18px;
+      box-shadow:0 16px 40px rgba(0,0,0,.25);
+      padding:16px;
+      backdrop-filter: blur(8px);
+    }
+    h2{margin:0 0 12px;font-size:18px;}
+    .muted{color:#64748b;font-size:13px;}
+
+    input,select,button,textarea{
+      font:inherit;
+      font-size:16px;
+      border-radius:12px;
+      border:1px solid #cbd5e1;
+      padding:10px 12px;
+      background:#fff;
+      outline:none;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:#64748b;
+      box-shadow:0 0 0 3px rgba(100,116,139,.15);
+    }
+    button{
+      cursor:pointer;
+      border:0;
+      background:#0f172a;
+      color:#fff;
+      border-radius:12px;
+      padding:10px 14px;
+      box-shadow:0 10px 20px rgba(15,23,42,.12);
+    }
+    button.secondary{background:#e2e8f0;color:#0f172a;}
+    button.danger{background:#b91c1c;}
+    button:disabled{opacity:.55;cursor:not-allowed;}
+
+    /* Progreso */
+    .progressWrap{margin-top:16px;position:relative;padding-top:44px;}
+    .progress{
+      height:18px;
+      background:linear-gradient(180deg,#e2e8f0,#cbd5e1);
+      border-radius:999px;
+      overflow:hidden;
+      box-shadow: inset 0 2px 6px rgba(15,23,42,.18);
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#22c55e,#0ea5e9);
+      transition: width .35s ease;
+    }
+
+    /* Personaje */
+    .runner{
+      position:absolute;
+      top:0;
+      left:0%;
+      transform:translateX(-50%);
+      transition: left .35s ease;
+      filter: drop-shadow(0 12px 22px rgba(0,0,0,.35));
+      width:72px;height:72px;
+      display:flex;align-items:center;justify-content:center;
+      pointer-events:none;
+    }
+    .runner img{
+      width:72px;height:72px;
+      object-fit:contain;
+      display:block;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+    .runner .fallback{
+      width:58px;height:58px;border-radius:999px;
+      background:rgba(255,255,255,.95);
+      border:1px solid rgba(226,232,240,.9);
+      display:none;align-items:center;justify-content:center;
+      font-size:26px;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+    .finish{
+      position:absolute;right:0;top:18px;transform:translateX(50%);
+      width:34px;height:34px;border-radius:999px;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(226,232,240,.9);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 12px 22px rgba(0,0,0,.18);
+    }
+
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+    @media(max-width:600px){.stats{grid-template-columns:1fr;}}
+    .stat{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;}
+    .stat .k{font-size:12px;color:#64748b;}
+    .stat .v{font-size:20px;font-weight:900;margin-top:4px;}
+
+    table{width:100%;border-collapse:collapse;margin-top:8px;}
+    th,td{padding:10px 8px;border-bottom:1px solid #e2e8f0;font-size:13px;text-align:left;}
+    th{color:#475569;font-weight:800;}
+    .pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;border:1px solid #e2e8f0;}
+    .in{background:#dcfce7;border-color:#86efac;}
+    .out{background:#fee2e2;border-color:#fca5a5;}
+
+    dialog{
+      border:0;border-radius:16px;padding:0;width:min(920px, 96vw);
+      box-shadow:0 22px 60px rgba(0,0,0,.4);
+    }
+    textarea{width:100%;min-height:90px;resize:vertical;}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topline">
+      <h1>Meta Noviecita 2026 ♥</h1>
+      <div class="row">
+        <button class="secondary" id="exportBtn">Exportar</button>
+        <button class="secondary" id="importBtn">Importar</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- NUESTRA META -->
+      <div class="card">
+        <h2>Nuestra meta</h2>
+
+        <div style="font-size:22px;font-weight:900;">Querido Ahorrito para 2026 💕</div>
+        <div class="muted" style="margin-top:6px;">Meta: <b>Q12,000</b></div>
+
+        <div class="progressWrap">
+          <div class="runner" id="runner">
+            <!-- Guarda la imagen que te envié como: princesa.png -->
+            <img id="princesaImg" src="princesa.png" alt="Princesa"
+                 onerror="this.style.display='none'; document.getElementById('runnerFallback').style.display='flex';" />
+            <div id="runnerFallback" class="fallback">🖤</div>
+          </div>
+
+          <div class="finish" title="Meta">🎯</div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">Ahorrado</div><div class="v" id="savedOut">Q0.00</div></div>
+          <div class="stat"><div class="k">Falta</div><div class="v" id="remainingOut">Q12,000.00</div></div>
+          <div class="stat"><div class="k">Meta</div><div class="v" id="goalOut">Q12,000.00</div></div>
+        </div>
+
+        <div class="muted" style="margin-top:8px;"><span id="percentOut">0%</span> completado</div>
+        <div class="muted" id="doneHint" style="display:none;margin-top:6px;">✅ ¡Meta alcanzada! 🎉</div>
+      </div>
+
+      <!-- MOVIMIENTO -->
+      <div class="card">
+        <h2>Movimiento</h2>
+
+        <div class="muted">Tipo</div>
+        <select id="type" style="width:100%;margin-top:6px;">
+          <option value="deposit">Depósito</option>
+          <option value="withdraw">Retiro</option>
+        </select>
+
+        <div class="muted" style="margin-top:12px;">Monto (Q)</div>
+        <input id="amount" type="number" min="0" step="0.01" placeholder="Ej: 100" style="width:100%;margin-top:6px;" />
+
+        <button id="addBtn" style="margin-top:12px;width:100%;">Agregar</button>
+
+        <div class="row" style="margin-top:10px;">
+          <button class="secondary" id="resetMovementsBtn" style="flex:1;">Borrar movimientos</button>
+          <button class="danger" id="resetAllBtn" style="flex:1;">Reiniciar todo</button>
+        </div>
+      </div>
+
+      <!-- HISTORIAL -->
+      <div class="card" style="grid-column:1/-1;">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2 style="margin:0;">Historial</h2>
+            <div class="muted" id="countOut">0 movimientos</div>
+          </div>
+          <button class="secondary" id="sortBtn">Orden: más reciente</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Export/Import -->
+    <dialog id="jsonDialog">
+      <div class="card" style="border:0;border-radius:16px;">
+        <div class="row" style="justify-content:space-between;">
+          <h2 style="margin:0;">Exportar / Importar</h2>
+          <button class="secondary" id="closeDialogBtn">Cerrar</button>
+        </div>
+        <p class="muted" style="margin-top:8px;">Exporta para respaldo. Importa pegando el JSON aquí.</p>
+        <textarea id="jsonArea" placeholder="Aquí aparece tu JSON al exportar."></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button id="copyBtn">Copiar</button>
+          <button class="secondary" id="pasteBtn">Pegar</button>
+          <button id="doImportBtn">Importar</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+<script>
+(() => {
+  const KEY = "meta_noviecita_2026_app_v1";
+  const GOAL = 12000;        // Q12,000 fijo
+  const CURRENCY = "GTQ";    // Quetzales fijo
+
+  const $ = (id) => document.getElementById(id);
+
+  const state = {
+    movements: [], // {id, ts, type, amount}
+    sortDesc: true
+  };
+
+  function safeNumber(v){
+    const n = Number(v);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function fmtMoney(n){
+    const v = Number.isFinite(n) ? n : 0;
+    return new Intl.NumberFormat("es-GT", {
+      style:"currency",
+      currency: CURRENCY,
+      maximumFractionDigits: 2
+    }).format(v);
+  }
+
+  function nowISO(ts){
+    const d = new Date(ts);
+    return d.toLocaleString("es-GT", {
+      year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit"
+    });
+  }
+
+  function uid(){
+    return Math.random().toString(16).slice(2) + Date.now().toString(16);
+  }
+
+  function calcSaved(){
+    let total = 0;
+    for (const m of state.movements){
+      const amt = safeNumber(m.amount);
+      total += (m.type === "deposit") ? amt : -amt;
+    }
+    return Math.max(0, total);
+  }
+
+  function calcPercent(saved){
+    if (GOAL <= 0) return 0;
+    return Math.min(100, Math.max(0, (saved / GOAL) * 100));
+  }
+
+  function save(){
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+
+  function load(){
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    try{
+      const data = JSON.parse(raw);
+      state.movements = Array.isArray(data.movements) ? data.movements : [];
+      state.sortDesc = !!data.sortDesc;
+    }catch{}
+  }
+
+  function render(){
+    const saved = calcSaved();
+    const remaining = Math.max(0, GOAL - saved);
+    const pct = calcPercent(saved);
+
+    $("savedOut").textContent = fmtMoney(saved);
+    $("remainingOut").textContent = fmtMoney(remaining);
+    $("goalOut").textContent = fmtMoney(GOAL);
+    $("percentOut").textContent = pct.toFixed(1) + "%";
+
+    $("bar").style.width = pct + "%";
+    $("runner").style.left = pct + "%";
+    $("doneHint").style.display = (saved >= GOAL && GOAL > 0) ? "block" : "none";
+
+    // Historial
+    const rows = [...state.movements];
+    rows.sort((a,b) => state.sortDesc ? (b.ts - a.ts) : (a.ts - b.ts));
+    $("countOut").textContent = `${rows.length} movimiento${rows.length===1?"":"s"}`;
+    $("sortBtn").textContent = "Orden: " + (state.sortDesc ? "más reciente" : "más antiguo");
+
+    const tbody = $("tbody");
+    tbody.innerHTML = "";
+
+    if (rows.length === 0){
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 4;
+      td.className = "muted";
+      td.style.padding = "14px 8px";
+      td.textContent = "No hay movimientos aún";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    } else {
+      for (const m of rows){
+        const tr = document.createElement("tr");
+
+        const tdDate = document.createElement("td");
+        tdDate.textContent = nowISO(m.ts);
+
+        const tdType = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = "pill " + (m.type === "deposit" ? "in" : "out");
+        pill.textContent = (m.type === "deposit") ? "Depósito" : "Retiro";
+        tdType.appendChild(pill);
+
+        const tdAmt = document.createElement("td");
+        const sign = (m.type === "deposit") ? "+" : "-";
+        tdAmt.textContent = sign + " " + fmtMoney(safeNumber(m.amount));
+
+        const tdAct = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.className = "secondary";
+        btn.textContent = "Eliminar";
+        btn.onclick = () => {
+          state.movements = state.movements.filter(x => x.id !== m.id);
+          save(); render();
+        };
+        tdAct.appendChild(btn);
+
+        tr.appendChild(tdDate);
+        tr.appendChild(tdType);
+        tr.appendChild(tdAmt);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      }
+    }
+
+    $("addBtn").disabled = !(safeNumber($("amount").value) > 0);
+  }
+
+  // Eventos
+  $("amount").addEventListener("input", render);
+
+  $("addBtn").addEventListener("click", () => {
+    const type = $("type").value;
+    const amount = safeNumber($("amount").value);
+    if (amount <= 0) return;
+
+    state.movements.push({ id: uid(), ts: Date.now(), type, amount });
+    $("amount").value = "";
+    save(); render();
+  });
+
+  $("sortBtn").addEventListener("click", () => {
+    state.sortDesc = !state.sortDesc;
+    save(); render();
+  });
+
+  $("resetMovementsBtn").addEventListener("click", () => {
+    if (!confirm("¿Borrar todos los movimientos?")) return;
+    state.movements = [];
+    save(); render();
+  });
+
+  $("resetAllBtn").addEventListener("click", () => {
+    if (!confirm("Esto borrará todo. ¿Continuar?")) return;
+    localStorage.removeItem(KEY);
+    location.reload();
+  });
+
+  // Export/Import
+  const dlg = $("jsonDialog");
+
+  $("exportBtn").addEventListener("click", () => {
+    $("jsonArea").value = JSON.stringify(state, null, 2);
+    dlg.showModal();
+  });
+
+  $("importBtn").addEventListener("click", () => {
+    $("jsonArea").value = "";
+    dlg.showModal();
+  });
+
+  $("closeDialogBtn").addEventListener("click", () => dlg.close());
+
+  $("copyBtn").addEventListener("click", async () => {
+    try{
+      await navigator.clipboard.writeText($("jsonArea").value);
+      alert("Copiado ✅");
+    }catch{
+      alert("No se pudo copiar. Copia manualmente.");
+    }
+  });
+
+  $("pasteBtn").addEventListener("click", async () => {
+    try{
+      const t = await navigator.clipboard.readText();
+      $("jsonArea").value = t;
+    }catch{
+      alert("No se pudo pegar. Pega manualmente.");
+    }
+  });
+
+  $("doImportBtn").addEventListener("click", () => {
+    const raw = $("jsonArea").value.trim();
+    if (!raw) return alert("Pega primero el JSON.");
+    try{
+      const data = JSON.parse(raw);
+      state.movements = Array.isArray(data.movements) ? data.movements : [];
+      state.sortDesc = !!data.sortDesc;
+      save(); render();
+      dlg.close();
+      alert("Importado ✅");
+    }catch{
+      alert("JSON inválido.");
+    }
+  });
+
+  // Init
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
